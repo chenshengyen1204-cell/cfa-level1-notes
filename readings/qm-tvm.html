@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>貨幣時間價值 (TVM) | CFA Level 1 筆記庫</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-link">← 返回筆記庫首頁</a>
+      <span class="nav-brand">CFA Level 1 · Study Notes</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="reading-header">
+      <span class="subject-badge">Quantitative Methods</span>
+      <h1>貨幣時間價值 (Time Value of Money, TVM)</h1>
+      <p class="subtitle">
+        金融定價的基石：將不同時間點的現金流透過折現或複利轉換至同一基準日進行比較。
+      </p>
+    </header>
+
+    <section class="content-section">
+      <h2>1. 核心公式總表</h2>
+
+      <div class="formula-box">
+        <div class="formula-title">複利終值與現值 (Discrete Compounding)</div>
+        FV = PV × (1 + r / m)<sup>m × N</sup>
+      </div>
+      <ul>
+        <li><strong>r</strong>：名目年利率 (Stated Annual Interest Rate)</li>
+        <li><strong>m</strong>：每年複利次數（季複利 m = 4、月複利 m = 12）</li>
+        <li><strong>N</strong>：總年數</li>
+      </ul>
+
+      <div class="formula-box">
+        <div class="formula-title">有效年利率 (Effective Annual Rate, EAR)</div>
+        EAR = (1 + r / m)<sup>m</sup> − 1
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-title">永續年金現值 (Perpetuity)</div>
+        PV = PMT / r
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>2. BA II Plus 實戰按鍵教學</h2>
+      <p>
+        <strong>例題</strong>：假設你現在存入 $10,000，年利率 6%，採<strong>每月複利</strong>，請問 5 年後的終值 (FV) 為何？
+      </p>
+      <div class="calc-box">
+        <p>步驟一：清除 TVM 暫存器，並輸入調整後的期數 (N = 5 × 12 = 60) 與每期利率 (I/Y = 6 / 12 = 0.5)</p>
+        <div class="calc-steps">
+          <kbd>2ND</kbd> <kbd>CLR TVM</kbd>
+          <span>→</span>
+          <kbd>60</kbd> <kbd>N</kbd>
+          <span>→</span>
+          <kbd>0.5</kbd> <kbd>I/Y</kbd>
+          <span>→</span>
+          <kbd>10000</kbd> <kbd>+/-</kbd> <kbd>PV</kbd>
+          <span>→</span>
+          <kbd>0</kbd> <kbd>PMT</kbd>
+          <span>→</span>
+          <kbd>CPT</kbd> <kbd>FV</kbd>
+        </div>
+        <p style="margin-top: 0.85rem; margin-bottom: 0;"><strong>計算結果</strong>：FV = <strong>$13,488.50</strong></p>
+      </div>
+    </section>
+
+    <section class="exam-tip">
+      <h2>3. 高頻考點與避坑指南</h2>
+      <ul>
+        <li><strong>正負號規則 (Sign Convention)</strong>：在 BA II Plus 中，現金流出（如存入本金 PV）與現金流入（如期末領回 FV）必須一正一負，否則計算機會顯示 <code>Error 5</code>。</li>
+        <li><strong>期初年金 (Annuity Due) 切換</strong>：遇到題目出現 "at the beginning of each period"，記得按 <code>2ND</code> → <code>BGN</code> → <code>2ND</code> → <code>SET</code> 切換至 BGN 模式；算完務必切回 END 模式以免影響下一題。</li>
+        <li><strong>永續年金時間點</strong>：公式 <code>PV = PMT / r</code> 算出來的現值，永遠落在<strong>第一筆現金流的前一期</strong>（若第一筆在 t = 5，算出來是 t = 4 的現值，需再折現 4 期回 t = 0）。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2026 陳聖彥 (Sheng-Yen Chen) · Built with AGENTS.md & GitHub Pages
+  </footer>
+</body>
+</html>
